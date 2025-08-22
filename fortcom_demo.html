@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fortcom Realtors Limited - Your New Digital Home</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles for the presentation */
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow: hidden; /* Hide scrollbar for smooth custom scrolling */
+            background-color: #0A192F; /* Dark background for tech theme */
+            color: #E0E7FF; /* Light text color */
+        }
+
+        .presentation-container {
+            scroll-snap-type: y mandatory; /* Enable scroll snapping */
+            overflow-y: scroll;
+            height: 100vh;
+            -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+        }
+
+        .slide {
+            height: 100vh;
+            scroll-snap-align: start; /* Snap to the start of each slide */
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 2rem;
+            box-sizing: border-box;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Parallax-like effect for backgrounds */
+            transition: background-image 1s ease-in-out; /* Smooth background transition */
+        }
+
+        /* Overlay for readability */
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6); /* Darker overlay */
+            z-index: 1;
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+            opacity: 0; /* Hidden by default for animation */
+            transform: translateY(20px); /* Slightly moved down for animation */
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .slide.active .slide-content {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Specific background images for each slide */
+        #slide-1 { background-image: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1920&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); } /* Abstract circuit board/network */
+        #slide-2 { background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1920&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); } /* Digital lines/data */
+        #slide-3 { background-image: url('https://images.unsplash.com/photo-1587620962725-abab7fdc038d?q=80&w=1920&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); } /* Server room */
+        #slide-4 { background-image: url('https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=1920&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); } /* Code/abstract UI */
+        #slide-5 { background-image: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1920&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); } /* Re-use S1 for consistency */
+        #slide-6 { background-image: url('https://images.unsplash.com/photo-1518707166746-b2584501a4e7?q=80&w=1920&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); } /* Connected nodes/abstract */
+        #slide-7 { background-image: url('https://images.unsplash.com/photo-1488998472914-f65511b0e980?q=80&w=1920&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); } /* Digital globe */
+        #slide-8 { background-image: url('https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=1920&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); } /* Re-use S4 for consistency */
+        #slide-9 { background-image: url('https://images.unsplash.com/photo-1518707166746-b2584501a4e7?q=80&w=1920&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); } /* Re-use S6 for consistency */
+        #slide-10 { background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1920&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); } /* Re-use S2 for consistency */
+        #slide-11 { background-image: url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1920&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); } /* Re-use S4 for consistency */
+        #slide-12 { background-image: url('https://images.unsplash.com/photo-1551288259-cd19920d3b6d?q=80&w=1920&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); } /* Data visualization */
+        #slide-13 { background-image: url('https://images.unsplash.com/photo-1517292987719-0369a794cd8d?q=80&w=1920&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); } /* Search concept / magnifying glass (abstract) */
+        #slide-14 { background-image: url('https://images.unsplash.com/photo-1522071820081-009f0129c76d?q=80&w=1920&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); } /* Social network / interconnected people */
+        #slide-15 { background-image: url('https://images.unsplash.com/photo-1555949963-aa79dce8b63a?q=80&w=1920&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); } /* Responsive code / multiple screens */
+        #slide-16 { background-image: url('https://images.unsplash.com/photo-1517292987719-0369a794cd8d?q=80&w=1920&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); } /* Expanding network / growth (reusing search concept) */
+        #slide-17 { background-image: url('https://images.unsplash.com/photo-1488998472914-f65511b0e980?q=80&w=1920&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); } /* Abstract pattern (reusing digital globe) */
+        #slide-18 { background-image: url('https://images.unsplash.com/photo-1507759247385-062e77b63777?q=80&w=1920&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); } /* Question mark (reusing data flow) */
+        #slide-19 { background-image: url('https://images.unsplash.com/photo-1587620962725-abab7fdc038d?q=80&w=1920&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); } /* Thank you (reusing data center) */
+        #slide-20 { background-image: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1920&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); } /* Additional Services */
+        #slide-21 { background-image: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1920&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); } /* Final contact (reusing S1) */
+
+
+        /* Navigation dots */
+        .slide-nav {
+            position: fixed;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            background-color: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .nav-dot.active {
+            background-color: #3B82F6; /* Tailwind blue-500 */
+            transform: scale(1.2);
+        }
+
+        .nav-dot:hover {
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Specific styles for content within slides */
+        .slide h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            color: #93C5FD; /* Tailwind blue-200 */
+        }
+
+        .slide h2 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #BFDBFE; /* Tailwind blue-300 */
+        }
+
+        .slide h3 {
+            font-size: 1.875rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: #BFDBFE;
+        }
+
+        .slide p, .slide ul, .slide ol {
+            font-size: 1.125rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            color: #E0E7FF;
+        }
+
+        .slide ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .slide ul li {
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .slide ul li::before {
+            content: '•';
+            color: #3B82F6;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .slide .btn {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            background-color: #3B82F6;
+            color: white;
+            border-radius: 9999px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
+        }
+
+        .slide .btn:hover {
+            background-color: #2563EB;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+        }
+
+        .logo-placeholder {
+            width: 150px;
+            height: 150px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #93C5FD;
+            border: 2px solid #3B82F6;
+        }
+
+        .image-mockup {
+            width: 80%;
+            max-width: 600px;
+            height: auto;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            margin-top: 2rem;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .grid-cols-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            width: 100%;
+            text-align: left;
+        }
+
+        .grid-cols-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            width: 100%;
+            text-align: left;
+        }
+
+        .feature-box {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-5px);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .feature-box h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #BFDBFE;
+        }
+
+        .feature-box p {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #E0E7FF;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .slide h1 {
+                font-size: 2.5rem;
+            }
+            .slide h2 {
+                font-size: 1.8rem;
+            }
+            .slide h3 {
+                font-size: 1.5rem;
+            }
+            .slide p, .slide ul, .slide ol {
+                font-size: 1rem;
+            }
+            .grid-cols-2, .grid-cols-3 {
+                grid-template-columns: 1fr;
+            }
+            .slide-nav {
+                right: 1rem;
+                gap: 0.5rem;
+            }
+            .nav-dot {
+                width: 10px;
+                height: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+
+        <!-- Slide 1: Hero Section -->
+        <section id="slide-1" class="slide">
+            <div class="slide-content">
+                <div class="logo-placeholder mx-auto mb-8">
+                    
+					<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOEAAADgCAMAAADCMfHtAAAA4VBMVEX////39/f0giFIXYgSRnYAPHAAPnH29vb7+/sAMmsAN24AMWvzeQAAO3AAOW/0gBrl6O18kauTpLoGR3q+ytX2llHd5esAI2TW4OcALmr0fABDWYYAKGZzi6f0fhM4UYGquchKaIyInbTN1t5of5wAHmH6zK/74M39+/b71b01T4Dt8POyv82erL5tg6H3r3v88ef1kkT62cL4vpf86dhZa5I2XYYhUH5Uc5YAF1/3pWz2qHD4t4n5vZT5x6f2mE71izb2nlz1jDpnd5qAjaknV4OInbOWqr1beZkAAFoADlx2Lhp3AAAQp0lEQVR4nO2dCX+iOheHcaqIqLiUUbGu0MUpajttR9uZTpeZtvre7/+B3iQsIiYhCWC10//93amyhDyck3OSgCBlPrqk965A6vok3H99Eu6/Pgn3X5+E+69tEebzmYwClFFG6I+7aAtKm9ABkwhCrCmDpktIZtvgTE2pEbLBBTFTMmbyhHl+Op8y8cpk0iAUxUsLMlnCfCYWXiqQiRImgOcwKgk2yQQJE8JzIROLOwkR5uO1PjxjMkqGMHG8BBkTIUyFLynG2IT59PiSYYxJmEh6iGCMGXJiEqbOB/WOhFvhk2K6ahzC0ZYA4zEKE+a3ZcC4iMKE2wWMwShKuG0+cUQhwi17qK/tEcYEvLk6PT29vvgJ9Ovi/v73wxlrgSK5UYRQnO3y2/3Fc7tUagP1fIEFjxe/H64uGRC3QShowNHZRQ+g9XqVLxhVAGe79BgNyY/ISyjWBC9PnyulHg5tnbPde7q/iUizaRMKAJ79/t5uYy2HNWbpy/NVkoic2/MDPnwp4R2TQln6c01z11GKhNx8p702H51vyeczcqlcIZWHMM+JNwL2E+FzDdm7JxqSB5GDkBfw6gtz68OrV7ogMXKEVA5CTr4/pXh8iLFCapDsiMyEfGni8jEBPqh26fkGe4TkCbkA7xPig6qUnrF2TJiQy4JnX4QCKFE9PGOyhDyA3xI0oM/4IIzIthkH4OineIagqPQHkx+ZcgYbIQfg92Q91FcFE3KY0iITITvg2Zfo/rU4489wp5wlZ7AQcgDGbIJwqLiutjOUdFc/hc2YDCF7Ixw9xQCstEuVi4erM6iby8sRtNfo5hvU9a8Koq1UShchMyZByAH4XdxFQUY4pY4nbm6urp+fAObpOmMChOyAf4QBK73fDFMY8BhX14/rQTWyKUYRsne3L8UB29/Z+LCKS8jso+IWrLR/i/NFI0auZ9VXUcDeUwwDQkX4KZ2Q3Ud/ifZkeo+xL/DQEemEzD56LQpYeSICKnnbtpnOcQxCVsArYcA23kVt/eXvj4Ojo6ODH9O6FYVJ7b1RCVlNeCncF23j5pvswd/z/tGBq6Ojfn+q06sibENGQOlRtCvTvsbwmf0VnkfZP5pQa0AxIo2QFfBBPMpslKVMzsN4jvpHY0oVxGzI6qNnwgPC3kYjbP3oY/kQ45TSHkUIWTOFItzdLp2GyxqQ+aCvHrTIteAnzLOmqQvRMFP5Hi6qTgWEZtSJ1RCwISPgjbCPlsJxNBLw4OCciEjMGERC1lb4XdRHK19DJU3OIwEBItFRuQkZAU/FTRi6hqazAILGSIoPpJZIImQ04Uh4UN/7uV6SjU8Sm4R/SXXhJGQDlB7EezOhTPHCSHjQJ+VFghEJhKwmFB/VP6+XZLH5KNVPeQhZc+G1sAl7F+sl/WU1ISAkdeB4CBlNeCk+8xRKFXp0ogggktoQNpxiCVmvw/wUd9Kn9ZKm7CaktEQOG7IB3sSYPPy1fvLZW+EBJZxisz6WkNGEwskeRNL1a0lcTgqMaBNqxGpDxjjzLcZFplAzNHmclNI9xSUMPDaTnmNM4ZfW+/U/+AiJ0ZSVkM1JxYeFm8MKPic9OHohVYqRkAlQ+hrDhL37taJsrkAD9INUKYwRhQkv41zqba+PfaucNjw4IBJuRlMMIZuTfotzrTcUaFq8hH1itZgImQDjpIo0CZm8lAlQeA7YIVy/llvlbYdEL8W46SYhm5MKT5HiCPm6NEDEMSLGTTcJmQDFZ7lxhBInIDlbYKKpIKH4sAlLyDF2guoP0ieMc0sChnDCSUieN2UgZGqG4lOIeEKOET7UEa2S4YYYJmTrdYtPz+AJ+bpttGa4mS/ECGM6KWYymMdNzy1a3cJuuonMorg357W/hQrk6rcRe6VMhFtphuGet8QxmUiZxHBFJ2SbofkV9/a8jRl9HiPSTRhFyGbDmHxA7Y0yJ6yI5CsXbIQsgLGdFBNMmbN+n365W9poiCKEwle1V9psiIwXLsiXLZIkFJ8mDSBuXoBlSftHP6LTGZ2QpRmO4vMBN8XcRxONeHRAmkcMEubjEsaZgvIVvm7hIG7cZhJqg38FbpESILxP5FbuHu6nMFXqtOL5C9vYNTZhrPmLFeEzrmzFJNxOA+8aisj0iRHGHPz6Cl/ldtX6i3XVo/4LQxOMJmRx86QIK18I97NYG4xH/f5LlZUvHEzDwNFKJNBA9Ta6bp6qkx/n/f6Ro37/fDrm+mkg1UsZ9v/ZrkSIGZFyd3DGGtRfXqYvL/VxVC9tQ3FtePEVp8fvUH/+PEG5bliBTxNAwv1MpN1rl57Co6hEFJeQ4QgjnC4d3dzcnJ0CPVwDPWzc2ZbI8VMnfG99fMLRhyf8+Db8BwjzH57w49uQQsj7YIjd1L9tw0/C/VCGQvgPtMN3etRcsqLZ8JNwP/SPE36IYEqd8/4IhPRZ/U/CfRD92hM15VfX5C+2LV1vBSakbX8Tb6HSAKrC/6rOH78yVUu3QnO9G8XBXVffFfCt0aBVM2yz0HdaMG0WVjJmzrL8YqYWVLUg3/p3l3c73kbyzERVs+8KQRmvzoaN2lyFmi18AGUyK6Pihv5FChMUVzz0K1FHpadEqGVXkodokX7oLZQLQ7eeNdnf6jCnwpraxWxQsnN26oWc+70sD5xdrbnm7iyrM9dQdbiV6gEraP0KGKM8nZDWEBFMroykolouUNVlWXYq2loRlsF2CKADbGs3c7mcuxH4pKF9jwvOd/kQ/Cl24aJB0V2ENi1aK8Ks6zLSQI0ijLqfhtYQIeFssajXF+C/gVcjWb01azOnurZHKNcXi4U5K4OFwCUzNdM0327h8pr5ZpoLuBWsak6eml3oBkVoI91AvgCKG6Liio0VYcG9D+r1MC5hhA3l48B3GwLkhihSWIhw6RFqzhZd8LHoXXeAVS17YcWCgKqJGsVALkJm5ICy45zWXPZagkMo36Ld9EI2inADKLyA0hA1j8Grsua3RxA2oLepLZdQdc6UrQWaEKyq5kXBITwNb+6X1hSBAmj51T2+jQyn+4RO0dIwG0kYdW8iD+EcVsIP3AtQk9zbOmEeUGs4Qtv136AQtH9T3hgerevuBlbJ8CxAy8/i2pDipvCYt3bDkSLZRsCEoNLQgYbrhFVQI9VLI0FCHawo19dKV9ah4clB8QXsJsM2nAMOvpSBS5SphAz3CJONqKFA4KhpSy2AJJur1VlQp7lH6Cw6Bh8Nr+kFCQegLG3991nwDAWbOXTIecYhrAHj5UypoQEngmeNQrhpMU5CT5pDmAsQQqf1CFEsfVuFCxZCEJiRK3qEMPB4hLBwFQYu1WrFJiS7KSIs56DKhu2c9FW7zKhuLkf5UC67+bDgX8KN8lJtzemVecBLa9IEmM9Ebkwn3PzhEy/hbOIKJE5IovoJFIWGmrTWpwFa3c8bJGyogSzuCoaQsh+4YFBB588hhM0SRqJBEoRENw3nw1rODXeo6FcvvDt9Gk2DJ6QcuGF5LVvArVXvNkMbhdt6OegT0ElRonEI0cGQ29IJMQbjJAxmiwbs0qhOUsugZoOsAgnLLTAiWGuFIULU+yo4iNYcdu1QbM5q7hlbQqC5siJEVi+DgyVASHTTMKFkoqO+Tiz9LSf7bQ7FUsWlUAd4QieQaPO3ydsraM8GRJzAM5bLLixrgXqmaKFHCDNFtmxHEI6YfrtGvBN6g1A6hohgAKEiFyo6uX2VD+dO0MUS2nPUXEHUQvEIeX8Xdau94oyJtxsitDplFYbalkYhxNkLs4ydUKoV/bCSy7nRf0U4VoMtd51Qsoeqt6usLtxNVL84uTzwd0OEUt004d40G+J+rs7zS2dD0wq3oWXWUNVg9lDlrmesblHTOk4ZM1XTml6v7Q3sbwRH55OsCnOPmpv6S1u3moqKWy2rG1qxG9ir1dFUjUTIaEOSEQdAm78Tr47rb+ZCX80zWHA7p4gW/DgOLl+//c6avNXq+toyUJz5Vg8VFzyqDYshEGLNhVu4r/NR2Oe34J+L8d5VFRTeWtilezq5z/5skz01Iv4hQ/GeMbRbwj/ti/s5UVVn+Itmar2PijNFm3f+tBzBaFi1UC8nAzd0oqNiWV7nu4U8pQo2tFtoGfoD/q86BVQV5wi2c6hIQL7nRJGNuDSMZrMDhoW1DvjQ/B+seL1zAnvY+h3slyrFplEoNv/Tpcas0+nASQzrpAg2fQVD4YEBFjnjjdkdygHLu4H01mnCYl6NmZT5ryktTzpqoXPXrZ4UwG7/1aVpB+xm1CIISbYiLCcacap1B5O5MQad0iVITBNwKpSsnEOzKEXUz55MurnZpN6oFtThoqsaA8kqzAeDY3Um2WpuMlgW0ah/6MyHHoO+Xr1cNuHu2aGkGKqiT8AwY7HQq+p8Ag5hSV1tOanPN3obTCbkf+betACMMga9DLPgdrWksVGfq7ZPCIxZhF21qQr/BaN5xSpA4x4aSsOAwynHX4OEuUPZhl1rRAhObh5N4zfUuVNeFw5C7EOD+ttRoqlIK0hGRISLYk0ytdfb4bCO6mrXi/UA4bgIu69zZxZXLrQQoZ0rgE0LxZlZ3SAsmIVJtVPzCe0inL8AA6YhkAIIF4izjquQK+LDL4mEpBHGNDc8vi0bLcnMZefZQ9A4LONWqpbBWC5E6M5TH0LC7HKZVWHvcjAsqk73O0hoWMPXqdHIbRCC0Uku4xLWqIRkSxHXEIw4lbPzMpxE8r30WJ6/vspgPB4iXCIkXZUzFqjqYQ40ozyAUobOSGKNUNcL5aWkhQmDXqrMDfKzPUWeX0pqidBLJ3A4Z6pdS9f1fFXLHh8Dsw5BQJmBwNDyCBuGejxeqMUFQAdBRlarUv1kOdZfiwNEWH6DXWiXUMp2LGVFaBw6hOAAegtEmu54MCsMsRVyRH6QMIUQb8TjE1C/7MlYqhkwBfyvYZ7AMK7IzZbeLHQ6d+B0j09Q2LPmIMhrC5gtgDHqzRkYa8Gwv0TnblY0Os0iSA0gW4DEYQ2kTAdki7smJLyDnI2OCo5wN5WmRrHTKRxTBgSUh5bTCLFGtHSYlnUd/g+V0Z2RDlhuowVgdVV3op5iDdBKsAI0FH1sw1XeL0Sc3cF+VVAUKkIBX5UxfLA1+AT+zTubtCToKzr1Z0+Cz4Len74bDYK6cl/GieLPZN8XI1JfGUQn3A8jxnk3wl4gRrz1KYpwD/w0ykYR63d/tB8BkOS7gt5Hsd8VtPN+GvnqtWjC3UaMrj7DJrvspwyvlmMh3F3EpN6dt7t+mtj7D3cVkanubFvtJiJb1Rk328WmyFpzxu12D5H1rc7MhLuGyPzaanbC3UJM4b3cu4WYzrvVdwiRq9I8G+/KUIrDgpyEO2JFLkBewl1I/XyA3IRcr5FPRZwV5iZ8dyty15d/j3dtjExvU49P+H6InE1QnPC9PFWormJ75d/FjEJVFSQEiFs34yi6VkkSZrbuqcL1FN9zq54qEmJiE2a2aMY4lYy185YYYxgwPuEWXDUeX2zC9DuqcesXnzBVxrj2g0qAMD3GJACTIUylA6Bk+HvZOCVDmIF2TBQyEfMhJUaYqCGTq1SihFBJMCZnPqSECTP5mFFHSZgveUIk0SYpOnygKhVCkTaZvPFcpUSYQf7KakslqcyAU3qEnmicSmqWWyl9Ql8KhPUFl6RnuIC2SBjQVtBcvQ/hNvVJuP/6JNx/fRLuvz4J91+fhPuvj0/4fxs8xvmAy3y6AAAAAElFTkSuQmCC">
+                </div>
+                <h1 class="text-6xl font-extrabold text-blue-200 leading-tight mb-4 animate-fade-in-up">
+                    Fortcom Realtors Limited: <br> Your Future, Digitally Defined.
+                </h1>
+                <p class="text-2xl text-blue-300 mb-8 animate-fade-in-up delay-200">
+                    Welcome to the unveiling of a powerful, intuitive, and market-leading website, crafted exclusively for Fortcom Realtors.
+                </p>
+                <div class="text-xl text-blue-400 mb-12 animate-fade-in-up delay-400">
+                    <p><strong>Presented by:</strong> Alfred Mutua</p>
+                    <p><strong>Date:</strong> Tuesday, 29th July 2025</p>
+                    <p><strong>Time:</strong> 10:00 AM EAT</p>
+                    <p><strong>Location:</strong> Muhu Building, Naivasha Road</p>
+                </div>
+                <button class="btn animate-pulse animate-fade-in-up delay-600" onclick="scrollToSlide(1)">
+                    Begin Demo Experience
+                </button>
+            </div>
+        </section>
+
+        <!-- Slide 2: Welcome & Our Core Vision -->
+        <section id="slide-2" class="slide">
+            <div class="slide-content">
+                <h2 class="text-5xl font-bold text-blue-300 mb-6">Welcome, Fortcom Realtors Limited!</h2>
+                <p class="text-xl text-blue-100 mb-8">
+                    Thank you for joining me today. As your consultant, I understand the pulse of the digital age. My mission is to transform Fortcom's online presence into a <strong class="text-blue-400">strategic asset</strong>, driving growth and enhancing your legacy.
+                </p>
+                <h3 class="text-3xl font-semibold text-blue-200 mb-4">Our Digital Promise:</h3>
+                <ul class="text-left text-lg mx-auto max-w-lg">
+                    <li><strong>Information-Rich:</strong> A comprehensive, accessible hub for all Fortcom's offerings.</li>
+                    <li><strong>Marketing Powerhouse:</strong> Designed to attract, engage, and convert leads.</li>
+                    <li><strong>Future-Ready:</strong> Intuitive, scalable, and built for continuous evolution.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Slide 3: The Digital Blueprint: Architectural Foundation -->
+        <section id="slide-3" class="slide">
+            <div class="slide-content">
+                <h2 class="text-5xl font-bold text-blue-300 mb-6">The Strategic Framework: A Robust & User-Centric Architecture</h2>
+                <p class="text-xl text-blue-100 mb-8">
+                    I've engineered a logical and intuitive structure, ensuring effortless navigation and comprehensive access to Fortcom's diverse services.
+                </p>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-6 text-left">
+                    <div class="feature-box">
+                        <h4>Homepage</h4>
+                        <p>The dynamic gateway to your brand.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h4>About Us</h4>
+                        <p>Fortcom's inspiring journey and values.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h4>Properties</h4>
+                        <p>Your diverse portfolio of sales and rentals.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h4>Services</h4>
+                        <p>Dedicated sections for Insurance & Hardware.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h4>Fortcom Insights (Blog)</h4>
+                        <p>Your hub for news, articles, and events.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h4>FAQs</h4>
+                        <p>Instant answers, building confidence.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h4>Contact Us</h4>
+                        <p>Seamless channels for client connection.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h4>Admin Panel (Secure)</h4>
+                        <p>Your powerful, intuitive content control center.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: The Homepage Experience: Your Dynamic Shopfront -->
+        <section id="slide-4" class="slide">
+            <div class="slide-content">
+                <h2 class="text-5xl font-bold text-blue-300 mb-6">First Impressions Count: A Captivating & Interactive Homepage</h2>
+                <p class="text-xl text-blue-100 mb-8">
+                    A stunning first impression with intuitive navigation and immediate calls to action.
+                </p>
+                <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Homepage Mockup - Modern building exterior" class="image-mockup">
+                <ul class="text-left text-lg mx-auto max-w-lg mt-8">
+                    <li><strong>Immersive Hero Section:</strong> High-resolution property visuals.</li>
+                    <li><strong>Intelligent Search Bar:</strong> Prominent and smart search.</li>
+                    <li><strong>Dynamic Featured Listings:</strong> Smoothly scrolling carousel.</li>
+                    <li><strong>Concise Fortcom Overview:</strong> Introduction to your mission.</li>
+                </ul>
+                <p class="text-blue-400 text-lg mt-4">
+                    <strong>Real Example:</strong> Imagine a client landing here; they're immediately greeted by the beauty of a modern apartment building and can instantly begin their search.
+                </p>
+            </div>
+        </section>
+
+        <!-- Slide 5: Comprehensive Product Showcase: Properties -->
+        <section id="slide-5" class="slide">
+            <div class="slide-content">
+                <h2 class="text-5xl font-bold text-blue-300 mb-6">Every Property, Perfectly Presented: Sales & Rentals</h2>
+                <p class="text-xl text-blue-100 mb-8">
+                    I've ensured every property in your portfolio receives the attention it deserves with rich, detailed listing pages.
+                </p>
+                <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Property Listing Mockup - Modern living room" class="image-mockup">
+                <ul class="text-left text-lg mx-auto max-w-lg mt-8">
+                    <li><strong>High-Resolution Image Galleries:</strong> Showcase every angle.</li>
+                    <li><strong>Detailed Descriptions:</strong> Comprehensive features, amenities, pricing.</li>
+                    <li><strong>Interactive Location Map:</strong> Embedded Google Map for precise location.</li>
+                    <li><strong>Streamlined Inquiry Forms:</strong> Direct contact for interested buyers/renters.</li>
+                </ul>
+                <p class="text-blue-400 text-lg mt-4">
+                    <strong>Real Example:</strong> Let's explore this luxurious 4-bedroom villa in Runda. Notice the immersive photo gallery and how effortlessly you can submit an inquiry.
+                </p>
+            </div>
+        </section>
+
+        <!-- Slide 6: Comprehensive Product Showcase: Services -->
+        <section id="slide-6" class="slide">
+            <div class="slide-content">
+                <h2 class="text-5xl font-bold text-blue-300 mb-6">Beyond Properties: Comprehensive Insurance & Hardware Solutions</h2>
+                <p class="text-xl text-blue-100 mb-8">
+                    Your website extends beyond property listings, showcasing Fortcom's full spectrum of services.
+                </p>
+                <div class="grid-cols-2">
+                    <div class="feature-box">
+                        <h4>Insurance Services</h4>
+                        <p>Clearly defined products (e.g., Property Insurance), benefit-oriented content, and "Get a Quote" forms.</p>
+                        <p class="text-blue-400 text-sm mt-2">
+                            <strong>Use Case:</strong> A recent property purchaser can immediately inquire about property insurance.
+                        </p>
+                    </div>
+                    <div class="feature-box">
+                        <h4>Hardware Sales</h4>
+                        <p>Categorized inventory of building materials and fittings, showcase of premium products, and direct inquiry for bulk orders.</p>
+                        <p class="text-blue-400 text-sm mt-2">
+                            <strong>Use Case:</strong> A developer can quickly browse Fortcom's hardware offerings for their next project.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 7: Map Integration: Precision & Discovery -->
+        <section id="slide-7" class="slide">
+            <div class="slide-content">
+                <h2 class="text-5xl font-bold text-blue-300 mb-6">Pinpoint Precision: Seamless Google Maps Integration</h2>
+                <p class="text-xl text-blue-100 mb-8">
+                    Location is paramount. Our integrated mapping features empower clients to effortlessly locate and visualize your properties.
+                </p>
+                <img src="https://images.unsplash.com/photo-1582236967915-18151478546b?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Map Integration Mockup - City map with pins" class="image-mockup">
+                <ul class="text-left text-lg mx-auto max-w-lg mt-8">
+                    <li><strong>Individual Property Maps:</strong> Every listing features an embedded map.</li>
+                    <li><strong>Interactive "View All on Map":</strong> Dedicated map page for browsing all properties.</li>
+                    <li><strong>Directions Integration:</strong> Users can get immediate directions.</li>
+                </ul>
+                <p class="text-blue-400 text-lg mt-4">
+                    <strong>Real Example:</strong> Let's see how easy it is to view all your available rental properties within a 5km radius of Upper Hill, Nairobi, directly on the map.
+                </p>
+            </div>
+        </section>
+
+        <!-- Slide 8: Adding New Properties: Your Control Center -->
+        <section id="slide-8" class="slide">
+            <div class="slide-content">
+                <h2 class="text-5xl font-bold text-blue-300 mb-6">Empowering You: Effortless Property & Content Management</h2>
+                <p class="text-xl text-blue-100 mb-8">
+                    Your ability to update listings instantly and independently is crucial. My proposed intuitive <strong class="text-blue-400">Admin Panel</strong> puts you in complete control.
+                </p>
+                <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Admin Panel Add Property Mockup - Laptop with dashboard" class="image-mockup">
+                <h3 class="text-3xl font-semibold text-blue-200 mt-8 mb-4">Streamlined Process (in Admin Panel):</h3>
+                <ol class="text-left text-lg mx-auto max-w-lg list-decimal list-inside">
+                    <li><strong>Click "Add New Property":</strong> A clear, prominent action.</li>
+                    <li><strong>User-Friendly Form:</strong> Input essential details with ease.</li>
+                    <li><strong>Effortless Image Upload:</strong> Drag-and-drop functionality for multiple photos.</li>
+                    <li><strong>Instant Publishing:</strong> Your new property is live immediately.</li>
+                </ol>
+                <p class="text-blue-400 text-lg mt-4">
+                    <strong>Real Example:</strong> Imagine you've just secured a prime commercial space in Westlands. We can get it online in a matter of minutes, ready for your clients.
+                </p>
+            </div>
+        </section>
+
+        <!-- Slide 9: Contact & Communication: Always Connected -->
+        <section id="slide-9" class="slide">
+            <div class="slide-content">
+                <h2 class="text-5xl font-bold text-blue-300 mb-6">Seamless Connection: Fortcom is Always Within Reach</h2>
+                <p class="text-xl text-blue-100 mb-8">
+                    Facilitating effortless communication between Fortcom and your clients is a top priority, fostering trust and driving successful interactions.
+                </p>
+                <img src="https://images.unsplash.com/photo-1526628953301-3e589a6a8b13?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Contact Page Mockup - Abstract communication" class="image-mockup">
+                <h3 class="text-3xl font-semibold text-blue-200 mt-8 mb-4">Key Communication Channels:</h3>
+                <ul class="text-left text-lg mx-auto max-w-lg">
+                    <li><strong>Dedicated "Contact Us" Page:</strong> With an inquiry form, phone, email, and physical address.</li>
+                    <li><strong>Embedded Inquiry Forms:</strong> Strategically placed on every property listing.</li>
+                    <li><strong>Click-to-Call Functionality:</strong> On mobile devices, dial with a single tap.</li>
+                    <li><strong>WhatsApp Integration (Optional):</strong> Convenient direct messaging.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Slide 10: Fortcom Insights: Your Engaging Blog -->
+        <section id="slide-10" class="slide">
+            <div class="slide-content">
+                <h2 class="text-5xl font-bold text-blue-300 mb-6">Beyond Listings: Fortcom Insights – Your Hub for Knowledge & Engagement</h2>
+                <p class="text-xl text-blue-100 mb-8">
+                    A dynamic blog is a powerful tool for engaging your audience, establishing thought leadership, and keeping clients informed.
+                </p>
+                <img src="https://images.unsplash.com/photo-1497032628132-f5cd5e7029d5?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Blog Page Mockup - Person typing on laptop" class="image-mockup">
+                <h3 class="text-3xl font-semibold text-blue-200 mt-8 mb-4">Key Blog Features:</h3>
+                <ul class="text-left text-lg mx-auto max-w-lg">
+                    <li><strong>Newsletter Integration:</strong> Publish and archive your periodic newsletters.</li>
+                    <li><strong>Valuable Articles & Insights:</strong> Share market trends, investment tips, etc.</li>
+                    <li><strong>Current Offers & Promotions:</strong> Announce special deals.</li>
+                    <li><strong>Upcoming Events:</strong> Promote open houses, webinars.</li>
+                    <li><strong>Easy Content Management:</strong> Add new posts, categorize them effortlessly.</li>
+                </ul>
+                <p class="text-blue-400 text-lg mt-4">
+                    <strong>Real Example:</strong> Imagine a recent post like 'Understanding Property Valuation in Nairobi: A Fortcom Perspective' – see how easily you can publish engaging content.
+                </p>
+            </div>
+        </section>
+
+        <!-- Slide 11: FAQs: Instant Answers, Enhanced Experience -->
+        <section id="slide-11" class="slide">
+            <div class="slide-content">
+                <h2 class="text-5xl font-bold text-blue-300 mb-6">Simplifying Decisions: Your Comprehensive Frequently Asked Questions</h2>
+                <p class="text-xl text-blue-100 mb-8">
+                    A dedicated and well-structured FAQ section empowers your clients with instant answers, reduces direct inquiries, and builds confidence in Fortcom.
+                </p>
+                <img src="https://images.unsplash.com/photo-1551288259-cd19920d3b6d?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="FAQs Page Mockup - Data visualization (abstract questions)" class="image-mockup">
+                <h3 class="text-3xl font-semibold text-blue-200 mt-8 mb-4">Key Features:</h3>
+                <ul class="text-left text-lg mx-auto max-w-lg">
+                    <li><strong>Categorized Questions:</strong> Organize FAQs by Rentals, Sales, Insurance, etc.</li>
+                    <li><strong>Expandable Accordion Design:</strong> Users click a question to reveal the answer.</li>
+                    <li><strong>Internal Search Functionality:</strong> Allow users to quickly find answers.</li>
+                    <li><strong>Easy Management:</strong> Add, edit, or remove FAQs via the Admin Panel.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Slide 12: The Admin Panel: Your Command Center -->
+        <section id="slide-12" class="slide">
+            <div class="slide-content">
+                <h2 class="text-5xl font-bold text-blue-300 mb-6">Total Control: The Intuitive Admin Panel for Fortcom</h2>
+                <p class="text-xl text-blue-100 mb-8">
+                    Gain complete, non-technical control over your website's content, listings, and user interactions. The Admin Panel is designed for efficiency and ease of use.
+                </p>
+                <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Admin Dashboard Mockup - Circuit board (abstract dashboard)" class="image-mockup">
+                <h3 class="text-3xl font-semibold text-blue-200 mt-8 mb-4">Core Capabilities Highlighted:</h3>
+                <ul class="text-left text-lg mx-auto max-w-lg">
+                    <li><strong>Dashboard Overview:</strong> At-a-glance insights into new inquiries, property views.</li>
+                    <li><strong>Property Management:</strong> Effortlessly add, edit, delete listings; update status.</li>
+                    <li><strong>Content Management System (CMS):</strong> Update "About Us," "Services," "Blog" posts, and FAQs.</li>
+                    <li><strong>Media Library:</strong> Easily upload and manage images and documents.</li>
+                </ul>
+                <p class="text-blue-400 text-lg mt-4">
+                    <strong>Real Example:</strong> Let's quickly log in and see how simple it is to edit a property description or add a new news update to your blog.
+                </p>
+            </div>
+        </section>
+
+        <!-- Slide 13: Search & Filter: Finding Exactly What's Needed -->
+        <section id="slide-13" class="slide">
+            <div class="slide-content">
+                <h2 class="text-5xl font-bold text-blue-300 mb-6">Precision Search: Finding the Perfect Property, Faster</h2>
+                <p class="text-xl text-blue-100 mb-8">
+                    Empowering your clients with robust search and filter options is key to a superior user experience, helping them quickly narrow down their choices.
+                </p>
+                <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Search and Filter Mockup - Laptop with search UI" class="image-mockup">
+                <h3 class="text-3xl font-semibold text-blue-200 mt-8 mb-4">Key Functionalities:</h3>
+                <ul class="text-left text-lg mx-auto max-w-lg">
+                    <li><strong>Comprehensive Search Bar:</strong> Search by location, keyword, property ID.</li>
+                    <li><strong>Advanced Filter Options:</strong> Property Type, Listing Type, Price Range, Bedrooms/Bathrooms, Amenities.</li>
+                    <li><strong>Dynamic Results:</strong> Search results update in real-time as filters are applied.</li>
+                </ul>
+                <p class="text-blue-400 text-lg mt-4">
+                    <strong>Real Example:</strong> Let's demonstrate finding all 3-bedroom apartments for rent in Westlands, Nairobi, between KES 80,000 and KES 150,000, with parking.
+                </p>
+            </div>
+        </section>
+
+        <!-- Slide 14: Social Media Integration: Expanding Your Reach -->
+        <section id="slide-14" class="slide">
+            <div class="slide-content">
+                <h2 class="text-5xl font-bold text-blue-300 mb-6">Amplify Your Message: Seamless Social Media Integration</h2>
+                <p class="text-xl text-blue-100 mb-8">
+                    Your website will act as a central hub, effortlessly connecting with your social media presence to broaden your reach and engage your community.
+                </p>
+                <div class="flex justify-center space-x-6 mt-8">
+                    <a href="https://facebook.com/fortcomrealtors" target="_blank" class="text-blue-400 hover:text-blue-300 transition-colors duration-300">
+                        <svg class="w-12 h-12" fill="currentColor" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.812c-3.266 0-5.188 1.504-5.188 4.5v2.5z"/></svg>
+                        <span class="sr-only">Facebook</span>
+                    </a>
+                    <a href="https://twitter.com/fortcomrealtors" target="_blank" class="text-blue-400 hover:text-blue-300 transition-colors duration-300">
+                        <svg class="w-12 h-12" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.403 0-6.162 2.759-6.162 6.162 0 .483.055.953.153 1.403-5.122-.252-9.661-2.716-12.709-6.417-.533.91-.84 1.962-.84 3.086 0 2.138 1.083 4.022 2.723 5.122-.798-.024-1.547-.245-2.204-.604v.075c0 2.984 2.127 5.474 4.939 6.04-.654.179-1.348.247-2.057.078.789 2.449 3.067 4.225 5.792 4.273-2.097 1.649-4.504 2.62-7.229 2.62-.471 0-.934-.027-1.388-.081 2.929 1.863 6.058 2.955 9.579 2.955 11.492 0 17.801-9.504 17.801-17.801 0-.269-.006-.534-.014-.795.969-.699 1.808-1.574 2.479-2.556z"/></svg>
+                        <span class="sr-only">Twitter</span>
+                    </a>
+                    <a href="https://linkedin.com/company/fortcomrealtors" target="_blank" class="text-blue-400 hover:text-blue-300 transition-colors duration-300">
+                        <svg class="w-12 h-12" fill="currentColor" viewBox="0 0 24 24"><path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.98v16h4.98v-8.399c0-4.67 6.003-5.078 6.003 0v8.399h4.979v-11.199c0-6.635-3.374-7.467-6.003-7.467-2.727 0-4.602 2.023-4.98 3.175v-2.108h-5l.002 16h5v-10.109c0-2.492 2.668-4.035 4.501-4.035 1.834 0 2.491 1.045 2.491 3.122v10.022h4.98z"/></svg>
+                        <span class="sr-only">LinkedIn</span>
+                    </a>
+                </div>
+                <h3 class="text-3xl font-semibold text-blue-200 mt-8 mb-4">Key Integrations:</h3>
+                <ul class="text-left text-lg mx-auto max-w-lg">
+                    <li><strong>Social Sharing Buttons:</strong> On property listings and blog posts.</li>
+                    <li><strong>Prominent Links:</strong> Clear links to all Fortcom's social media profiles.</li>
+                </ul>
+                <p class="text-blue-400 text-lg mt-4">
+                    <strong>Use Case:</strong> A potential buyer finds an ideal property and shares it directly with their family members on WhatsApp or Facebook, driving organic traffic back to your site.
+                </p>
+            </div>
+        </section>
+
+        <!-- Slide 15: SEO Optimization & Mobile Responsiveness -->
+        <section id="slide-15" class="slide">
+            <div class="slide-content">
+                <h2 class="text-5xl font-bold text-blue-300 mb-6">Optimized for Success: Reach & Accessibility</h2>
+                <p class="text-xl text-blue-100 mb-8">
+                    I build with visibility and accessibility in mind, ensuring Fortcom is found easily and looks great on any device.
+                </p>
+                <div class="grid-cols-2">
+                    <div class="feature-box">
+                        <h4>SEO Optimization</h4>
+                        <p>Clean code structure, keyword strategy, fast loading speeds, and structured data for search engines.</p>
+                        <p class="text-blue-400 text-sm mt-2">
+                            <strong>Use Case:</strong> When someone searches "apartments for sale Kilimani," Fortcom's website is optimized to appear high in search results.
+                        </p>
+                    </div>
+                    <div class="feature-box">
+                        <h4>Mobile Responsiveness</h4>
+                        <p>Adaptive design that optimizes for all screen sizes (desktops, tablets, smartphones) with touch-friendly navigation.</p>
+                        <p class="text-blue-400 text-sm mt-2">
+                            <strong>Use Case:</strong> A client browsing properties on their phone during their commute has a flawless experience.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 16: Scalability & Future Growth -->
+        <section id="slide-16" class="slide">
+            <div class="slide-content">
+                <h2 class="text-5xl font-bold text-blue-300 mb-6">Built for Tomorrow: Scalability & Future-Proofing</h2>
+                <p class="text-xl text-blue-100 mb-8">
+                    Your new website is more than just a current solution; it's a strategic platform designed to evolve with Fortcom's expanding business needs.
+                </p>
+                <img src="https://images.unsplash.com/photo-1517292987719-0369a794cd8d?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Growth Chart Mockup - Abstract network growth" class="image-mockup">
+                <h3 class="text-3xl font-semibold text-blue-200 mt-8 mb-4">Key Aspects:</h3>
+                <ul class="text-left text-lg mx-auto max-w-lg">
+                    <li><strong>Modular Architecture:</strong> Easy to add new features, services, or integrations (e.g., CRM, virtual tours).</li>
+                    <li><strong>Robust Technology Stack:</strong> Built on modern, maintainable frameworks.</li>
+                    <li><strong>Performance Optimization:</strong> Designed to handle increased traffic and content.</li>
+                    <li><strong>Secure & Reliable:</strong> Regular updates and security protocols.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Slide 17: Summary: Your Digital Advantage -->
+        <section id="slide-17" class="slide">
+            <div class="slide-content">
+                <h2 class="text-5xl font-bold text-blue-300 mb-6">The Fortcom Advantage: A Powerful Digital Leap</h2>
+                <p class="text-xl text-blue-100 mb-8">
+                    In summary, your new website will deliver:
+                </p>
+                <ul class="text-left text-2xl mx-auto max-w-xl font-semibold">
+                    <li>✓ A Comprehensive Information Hub.</li>
+                    <li>✓ A Robust Marketing & Lead Generation Tool.</li>
+                    <li>✓ Seamless Product Showcase (Sales, Rentals, Insurance, Hardware).</li>
+                    <li>✓ Intuitive Property & Content Management (Admin Panel).</li>
+                    <li>✓ Enhanced User Experience (Maps, Search, Blog, FAQs).</li>
+                    <li>✓ Maximized Reach (SEO, Mobile, Social).</li>
+                    <li>✓ A Future-Ready Platform for Growth.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Slide 18: Q&A and Next Steps -->
+        <section id="slide-18" class="slide">
+            <div class="slide-content">
+                <h2 class="text-5xl font-bold text-blue-300 mb-6">Your Questions, My Answers</h2>
+                <p class="text-xl text-blue-100 mb-8">
+                    I've covered a lot, and I'm eager to address any queries you may have.
+                </p>
+                <h3 class="text-3xl font-semibold text-blue-200 mt-8 mb-4">Next Steps:</h3>
+                <ol class="text-left text-lg mx-auto max-w-lg list-decimal list-inside">
+                    <li><strong>Q&A Session:</strong> Let's discuss your thoughts and clarify any points.</li>
+                    <li><strong>Proposal Review:</strong> I can finalize the detailed proposal based on this demo.</li>
+                    <li><strong>Project Kick-off:</strong> Once approved, I'm ready to bring this vision to life!</li>
+                </ol>
+                <p class="text-4xl font-bold text-blue-400 mt-12">Thank You!</p>
+            </div>
+        </section>
+
+        <!-- Slide 19: Technology Recommendation -->
+        <section id="slide-19" class="slide">
+            <div class="slide-content">
+                <h2 class="text-5xl font-bold text-blue-300 mb-6">Technology Recommendations for Fortcom Realtors</h2>
+                <p class="text-xl text-blue-100 mb-8">
+                    To ensure a robust, scalable, and maintainable solution for Fortcom Realtors, I recommend the following technology stack:
+                </p>
+                <div class="grid-cols-2 text-left">
+                    <div class="feature-box">
+                        <h4>Frontend Technologies</h4>
+                        <p><strong>HTML, CSS (Tailwind CSS), and JavaScript:</strong> This combination provides a highly flexible, performant, and modern user interface. Tailwind CSS ensures rapid development and consistent, responsive design across all devices.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h4>Backend Technologies</h4>
+                        <p><strong>Django (Python Web Framework) with PostgreSQL (SQL Database):</strong> Django offers a secure, powerful, and efficient framework for building complex web applications, including robust admin panels and data management. PostgreSQL is a highly reliable and scalable relational database, perfect for managing property listings, user data, and blog content.</p>
+                    </div>
+                </div>
+                <h3 class="text-3xl font-semibold text-blue-200 mt-8 mb-4">Recommended Hosting Options in Kenya:</h3>
+                <ul class="text-left text-lg mx-auto max-w-lg">
+                    <li><strong>Local Cloud Providers:</strong> Companies like Safaricom Cloud (if they offer suitable services for web hosting) or other local Kenyan data centers can provide low latency for local users and compliance with local data regulations.</li>
+                    <li><strong>International Cloud Providers with Kenyan Presence/Edge Locations:</strong> AWS (Amazon Web Services), Google Cloud Platform (GCP), and Microsoft Azure all have strong global presences and often have edge locations or data centers in Africa, which can provide excellent performance. They offer robust database services (like AWS RDS for PostgreSQL or GCP Cloud SQL) and scalable web hosting solutions.</li>
+                    <li><strong>Managed Hosting Providers:</strong> For ease of management, consider managed Django hosting services that handle server setup, security, and maintenance, allowing Fortcom to focus on content.</li>
+                </ul>
+                <p class="text-blue-400 text-lg mt-4">
+                    The choice of hosting will depend on specific budget, scalability needs, and desired level of technical management.
+                </p>
+            </div>
+        </section>
+
+        <!-- Slide 20: Additional Services for Digital Growth -->
+        <section id="slide-20" class="slide">
+            <div class="slide-content">
+                <h2 class="text-5xl font-bold text-blue-300 mb-6">Additional Services for Digital Growth</h2>
+                <p class="text-xl text-blue-100 mb-8">
+                    Beyond the core website, I offer specialized services to maximize Fortcom's online visibility and performance.
+                </p>
+                <div class="grid-cols-3">
+                    <div class="feature-box">
+                        <h4>Google My Business Setup & Optimization</h4>
+                        <p>Ensure Fortcom Realtors appears prominently in local search results and Google Maps, driving foot traffic and local inquiries.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h4>Google Indexing & Search Console Setup</h4>
+                        <p>Guaranteed faster indexing of your website content by Google, ensuring new properties and blog posts are found quickly. Monitor search performance.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h4>Google Analytics 4 (GA4) Implementation</h4>
+                        <p>Gain deep insights into your website's traffic, user behavior, and marketing campaign effectiveness to make data-driven decisions.</p>
+                    </div>
+                </div>
+                <p class="text-blue-400 text-lg mt-8">
+                    These services are crucial for a comprehensive digital strategy, turning your website into a true lead-generating machine.
+                </p>
+            </div>
+        </section>
+
+        <!-- Slide 21: Thank You & Contact Information -->
+        <section id="slide-21" class="slide">
+            <div class="slide-content">
+                <h2 class="text-5xl font-bold text-blue-300 mb-6">Thank You!</h2>
+                <div class="logo-placeholder mx-auto mb-8">
+                   
+					<img src="data:image/png;base64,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">
+             
+                </div>
+                <h3 class="text-3xl font-semibold text-blue-200 mb-4">Presented by: Alfred M</h3>
+                <p class="text-xl text-blue-100 mb-2"><strong>Web Developer and Automation (Data) Consultant</strong></p>
+                <p class="text-xl text-blue-100 mb-2"><strong>+254701575328</strong></p>
+                <p class="text-xl text-blue-100 mb-2"><strong>📩info@timelessdigitalsolutions.co.ke \ alfredmutua93@gmail.com</strong></p>
+                <p class="text-xl text-blue-100"><strong>🌐www.timelessdigitalsolutions.co.ke</strong></p>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Navigation Dots -->
+    <nav class="slide-nav">
+        <!-- Dots will be dynamically generated by JS -->
+    </nav>
+
+    <script>
+        const presentationContainer = document.querySelector('.presentation-container');
+        const slides = document.querySelectorAll('.slide');
+        const slideNav = document.querySelector('.slide-nav');
+        let currentSlideIndex = 0;
+
+        // Create navigation dots
+        slides.forEach((_, index) => {
+            const dot = document.createElement('div');
+            dot.classList.add('nav-dot');
+            dot.dataset.index = index;
+            dot.addEventListener('click', () => scrollToSlide(index));
+            slideNav.appendChild(dot);
+        });
+
+        const navDots = document.querySelectorAll('.nav-dot');
+
+        // Function to scroll to a specific slide
+        function scrollToSlide(index) {
+            if (index >= 0 && index < slides.length) {
+                slides[index].scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Update active slide and dot based on scroll position
+        const observerOptions = {
+            root: presentationContainer,
+            rootMargin: '0px',
+            threshold: 0.7 // Adjust threshold to determine when a slide is considered "active"
+        };
+
+        const slideObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const index = parseInt(entry.target.id.split('-')[1]) - 1; // Get slide index (0-based)
+                    if (index !== currentSlideIndex) {
+                        currentSlideIndex = index;
+                        updateNavDots();
+                        animateSlideContent(slides[currentSlideIndex]);
+                    }
+                }
+            });
+        }, observerOptions);
+
+        slides.forEach(slide => {
+            slideObserver.observe(slide);
+        });
+
+        // Function to update active navigation dot
+        function updateNavDots() {
+            navDots.forEach((dot, index) => {
+                if (index === currentSlideIndex) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        // Function to animate content of the active slide
+        function animateSlideContent(activeSlide) {
+            // Remove animation classes from all slide contents
+            slides.forEach(slide => {
+                const content = slide.querySelector('.slide-content');
+                if (content) {
+                    content.style.opacity = '0';
+                    content.style.transform = 'translateY(20px)';
+                }
+            });
+
+            // Add animation classes to the active slide content
+            const content = activeSlide.querySelector('.slide-content');
+            if (content) {
+                // Use a small timeout to ensure the transition is triggered after opacity/transform reset
+                setTimeout(() => {
+                    content.style.opacity = '1';
+                    content.style.transform = 'translateY(0)';
+                }, 50);
+            }
+        }
+
+        // Initial setup on load
+        window.onload = () => {
+            // Set first slide as active and animate its content
+            slides[0].classList.add('active');
+            animateSlideContent(slides[0]);
+            updateNavDots();
+        };
+
+        // Optional: Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+                e.preventDefault();
+                scrollToSlide(currentSlideIndex + 1);
+            } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+                e.preventDefault();
+                scrollToSlide(currentSlideIndex - 1);
+            }
+        });
+
+    </script>
+</body>
+</html>
